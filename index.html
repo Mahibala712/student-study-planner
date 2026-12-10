@@ -3,23 +3,34 @@
 <head>
 <title>My Study Planner</title>
 <style>
-body{font-family:Arial;background:#eef2ff;text-align:center;padding:20px}
-.box{background:white;max-width:500px;margin:auto;padding:25px;border-radius:20px}
-h1{color:#4f46e5}
-input{padding:12px;width:65%;border:2px solid #ddd;border-radius:10px}
-button{padding:12px 18px;background:#4f46e5;color:white;border:none;border-radius:10px}
-.task{background:#f1f5ff;padding:12px;margin:10px 0;border-radius:10px;text-align:left}
+body{font-family:Arial;background:#dbeafe;text-align:center;padding:20px}
+.box{background:white;max-width:520px;margin:auto;padding:25px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,0.1)}
+h1{color:#1d4ed8}
+.subjects button{padding:8px 12px;margin:4px;border:none;border-radius:20px;background:#eff6ff;color:#1d4ed8;font-weight:bold}
+input{padding:12px;width:65%;border:2px solid #bfdbfe;border-radius:10px;margin-top:10px}
+button.add{padding:12px 18px;background:#2563eb;color:white;border:none;border-radius:10px;font-weight:bold}
+.task{background:#eff6ff;padding:12px;margin:10px 0;border-radius:10px;text-align:left;border-left:4px solid #2563eb}
 </style>
 </head>
 <body>
 <div class="box">
-<h1>📚 My Study Planner</h1>
+<h1>💙 My Study Planner</h1>
 <p>Welcome Mahi! Let's study today ✨</p>
+<h3>📚 Subjects</h3>
+<div class="subjects">
+<button onclick="pick('Tamil')">Tamil</button>
+<button onclick="pick('English')">English</button>
+<button onclick="pick('Maths')">Maths</button>
+<button onclick="pick('Science')">Science</button>
+<button onclick="pick('Social')">Social</button>
+</div>
+<br>
 <input id="task" placeholder="Enna padikkanum?">
-<button onclick="add()">Add +</button>
+<button class="add" onclick="add()">Add +</button>
 <div id="list"></div>
 </div>
 <script>
+function pick(s){document.getElementById('task').value=s+' - ';}
 function add(){
 let t=document.getElementById('task').value;
 if(t=='')return;
