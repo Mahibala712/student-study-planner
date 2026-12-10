@@ -1,15 +1,21 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>My Study Planner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahi's Study Planner</title>
 <style>
-body{font-family:Arial;background:#dbeafe;text-align:center;padding:20px}
-.box{background:white;max-width:520px;margin:auto;padding:25px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,0.1)}
-h1{color:#1d4ed8}
+body{font-family:Arial;background:#dbeafe;text-align:center;padding:15px;margin:0}
+.box{background:white;max-width:520px;margin:auto;padding:20px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,0.1);margin-bottom:15px}
+h1{color:#1d4ed8;margin:0}
 .subjects button{padding:8px 12px;margin:4px;border:none;border-radius:20px;background:#eff6ff;color:#1d4ed8;font-weight:bold}
-input{padding:12px;width:65%;border:2px solid #bfdbfe;border-radius:10px;margin-top:10px}
+input{padding:12px;width:60%;border:2px solid #bfdbfe;border-radius:10px;margin-top:10px}
 button.add{padding:12px 18px;background:#2563eb;color:white;border:none;border-radius:10px;font-weight:bold}
-.task{background:#eff6ff;padding:12px;margin:10px 0;border-radius:10px;text-align:left;border-left:4px solid #2563eb}
+.task{background:#eff6ff;padding:12px;margin:10px 0;border-radius:10px;text-align:left;border-left:4px solid #2563eb;display:flex;justify-content:space-between}
+#timer{font-size:40px;font-weight:bold;color:#1d4ed8}
+.tbtn{padding:10px 15px;margin:5px;border:none;border-radius:10px;font-weight:bold;color:white}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+td,th{border:1px solid #bfdbfe;padding:8px;font-size:14px}
+th{background:#eff6ff;color:#1d4ed8}
 </style>
 </head>
 <body>
@@ -28,17 +34,52 @@ button.add{padding:12px 18px;background:#2563eb;color:white;border:none;border-r
 <input id="task" placeholder="Enna padikkanum?">
 <button class="add" onclick="add()">Add +</button>
 <div id="list"></div>
+<p id="empty" style="color:#888">Innum task illa da Mahi!</p>
 </div>
+
+<div class="box">
+<h2>⏱️ Study Timer</h2>
+<div id="timer">25:00</div>
+<p>25 mins padippu, 5 mins break!</p>
+<button class="tbtn" style="background:#22c55e" onclick="startT()">Start ▶️</button>
+<button class="tbtn" style="background:#ef4444" onclick="stopT()">Stop ⏹️</button>
+<button class="tbtn" style="background:#2563eb" onclick="resetT()">Reset 🔄</button>
+</div>
+
+<div class="box">
+<h2>📅 My Timetable</h2>
+<table>
+<tr><th>Time</th><th>Subject</th></tr>
+<tr><td>6 - 7 PM</td><td>Maths</td></tr>
+<tr><td>7 - 8 PM</td><td>Science</td></tr>
+<tr><td>8 - 9 PM</td><td>Tamil / English</td></tr>
+</table>
+<p style="font-size:13px;color:#888">Unakku venum na itha mathikalam da!</p>
+</div>
+
 <script>
+let tasks = JSON.parse(localStorage.getItem('mahi_tasks')||'[]');
+function show(){
+let l=document.getElementById('list'); l.innerHTML='';
+document.getElementById('empty').style.display=tasks.length?'none':'block';
+tasks.forEach((t,i)=>{
+l.innerHTML+=`<div class="task"><span>✅ ${t}</span><button onclick="del(${i})" style="background:red;color:white;border:none;border-radius:8px;padding:5px 10px">X</button></div>`;
+});
+}
 function pick(s){document.getElementById('task').value=s+' - ';}
 function add(){
-let t=document.getElementById('task').value;
-if(t=='')return;
-let d=document.createElement('div');
-d.className='task';d.innerHTML='✅ '+t;
-document.getElementById('list').appendChild(d);
-document.getElementById('task').value='';
+let t=document.getElementById('task').value; if(!t) return;
+tasks.push(t); localStorage.setItem('mahi_tasks',JSON.stringify(tasks));
+document.getElementById('task').value=''; show();
 }
+function del(i){tasks.splice(i,1); localStorage.setItem('mahi_tasks',JSON.stringify(tasks)); show();}
+show();
+let sec=25*60, inter=null;
+function upd(){let m=Math.floor(sec/60), s=sec%60; document.getElementById('timer').innerText=(m<10?'0'+m:m)+':'+(s<10?'0'+s:s);}
+function startT(){if(inter) return; inter=setInterval(()=>{sec--; upd(); if(sec<=0){clearInterval(inter); inter=null; alert('Super Mahi! 25 mins mudinjiduchu! Break eduthuko ✨');}},1000);}
+function stopT(){clearInterval(inter); inter=null;}
+function resetT(){stopT(); sec=25*60; upd();}
+upd();
 </script>
 </body>
 </html>
